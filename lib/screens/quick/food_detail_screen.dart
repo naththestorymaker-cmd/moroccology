@@ -20,26 +20,33 @@ class FoodDetailScreen extends StatelessWidget {
             "Made from mashed potatoes mixed with garlic, cumin, turmeric, cilantro, and aromatic spices, the mixture is shaped into patties and deep fried until golden and crispy.\n\n"
             "The dish reflects the culinary traditions of North Africa, particularly the Berber and Maghrebi food culture where simple ingredients are transformed through spices and frying techniques. "
             "Maakouda is typically eaten as a snack, appetizer, or even used as a filling inside Moroccan bread sandwiches.\n\n"
-            "A popular accompaniment to Maakouda is **Harissa sauce**, a famous North African chili paste originally from Tunisia but widely used across Morocco. "
+            "A popular accompaniment to Maakouda is Harissa sauce, a famous North African chili paste originally from Tunisia but widely used across Morocco. "
             "Harissa is made from roasted red peppers, garlic, olive oil, cumin, coriander, and caraway seeds. "
             "Its spicy and aromatic flavor enhances the mild taste of potatoes and adds a signature heat to the dish.",
 
         "recipe": [
-          [1, "Potato", "350", "gr", ""],
-          [2, "Onion", "250", "gr", ""],
-          [3, "Garlic", "20", "gr", ""],
-          [4, "Turmeric powder", "10", "gr", ""],
-          [5, "Cumin powder", "10", "gr", ""],
-          [6, "Cilantro", "5", "gr", ""],
+          [1, "Potato", "350", "gr", "Cube"],
+          [2, "Onion", "250", "gr", "Chopped"],
+          [3, "Garlic", "20", "gr", "Chopped"],
+          [4, "Turmeric powder", "10", "gr", "—"],
+          [5, "Cumin powder", "10", "gr", "—"],
+          [6, "Cilantro", "5", "gr", "Chopped"],
+          [7, "Parsley", "5", "gr", "Chopped"],
+          [8, "Paprika powder", "10", "gr", "—"],
+          [9, "Whole Egg", "60", "gr", "—"],
+          [10, "All purpose flour", "50", "gr", "—"],
+          [11, "Black paper", "5", "gr", "—"],
+          [12, "Virgin oil", "40", "ml", "—"],
+          [13, "Salt", "5", "gr", "—"],
         ],
 
         "nutrition": [
-          ["Energi (Kalori)", "641 kcal", "32%"],
-          ["Lemak", "21.2 g", "30%"],
-          ["Protein", "58.4 g", "18%"],
-          ["Karbohidrat", "304 g", "40%"],
-          ["Serat", "192 g", "25%"],
-          ["Gula", "45 g", "20%"],
+          ["Energy", "641 kcal", "32%"],
+          ["Fat", "21.2 g", "32%"],
+          ["Protein", "58.4 g", "117%"],
+          ["Carbohydrates", "304 g", "111%"],
+          ["Fiber", "192.5 g", "678%"],
+          ["Sugar", "45.2 g", "90%"],
         ]
       },
 
@@ -61,22 +68,24 @@ class FoodDetailScreen extends StatelessWidget {
 
         "recipe": [
           [1, "Lamb", "500", "gr", "Cube"],
-          [2, "Honey", "21", "gr", ""],
-          [3, "Ginger", "4", "gr", "Chop"],
-          [4, "Mix Moroccan seasoning", "27", "gr", ""],
-          [5, "Turmeric powder", "4", "gr", ""],
-          [6, "Cumin powder", "8", "gr", ""],
-          [7, "Cinnamon powder", "8", "gr", ""],
-          [8, "Butter", "7", "gr", ""],
-          [9, "Olive oil", "15", "ml", ""],
-          [10, "Garlic", "15", "gr", "Chop"],
+          [2, "Honey", "21", "gr", "—"],
+          [3, "Ginger", "4", "gr", "Chopped"],
+          [4, "Mix Moroccan seasoning", "27", "gr", "—"],
+          [5, "Turmeric powder", "4", "gr", "—"],
+          [6, "Cumin powder", "8", "gr", "—"],
+          [7, "Cinnamon powder", "8", "gr", "—"],
+          [8, "Butter", "7", "gr", "—"],
+          [9, "Olive oil", "15", "ml", "—"],
+          [10, "Garlic", "15", "gr", "Chopped"],
+          [11, "Safron", "0.05", "gr", "—"],
         ],
 
         "nutrition": [
-          ["Energi (Kalori)", "520 kcal", "26%"],
-          ["Protein", "38 g", "30%"],
-          ["Karbohidrat", "22 g", "10%"],
-          ["Lemak", "28 g", "35%"],
+          ["Energy", "2380 kcal", "119%"],
+          ["Protein", "131 g", "54%"],
+          ["Carbohydrates", "149 g", "262%"],
+          ["Fat", "140 g", "209%"],
+          ["Fiber", "29 g", "104%"]
         ]
       },
 
@@ -91,23 +100,30 @@ class FoodDetailScreen extends StatelessWidget {
             "Long before the rise of European colonial powers, Morocco occupied a strategic crossroads connecting Mediterranean, Saharan, and Islamic trade routes. "
             "Although tea originated in China and was consumed since the Shang dynasty around 1500 BCE, its arrival in the Maghreb reflects the vast trading networks of the early Islamic world.\n\n"
             "By the 7th century, Arab and Muslim merchants dominated trade across the Indian Ocean, Red Sea, and Mediterranean, linking China, Arabia, East Africa, and North Africa. "
-            "These networks carried goods, knowledge, and cultural practices. Historian Xinru Liu in *The Silk Road in World History* highlights tea as one of the commodities circulating along these routes.\n\n"
+            "These networks carried goods, knowledge, and cultural practices. Historian Xinru Liu in The Silk Road in World History highlights tea as one of the commodities circulating along these routes.\n\n"
             "Morocco's connection with Arabia facilitated the introduction of tea as early as the 9th century. "
-            "The Moroccan term **Atay (أتاي)** derives from the Min dialect word 'te' from southern China rather than 'cha', reflecting maritime trade routes.\n\n"
+            "The Moroccan term Atay (أتاي) derives from the Min dialect word 'te' from southern China rather than 'cha', reflecting maritime trade routes.\n\n"
             "Today Moroccan mint tea represents hospitality and social connection. "
             "Tea is traditionally poured from a height to create foam and served to guests as a symbol of friendship and respect.",
 
         "recipe": [
-          [1, "Green tea powder", "10", "gr", ""],
-          [2, "Boiling water", "400", "ml", ""],
-          [3, "Fresh mint leaves", "10", "gr", ""],
-          [4, "Sugar", "30", "gr", ""],
-          [5, "Mint syrup", "5", "ml", ""],
+          [1, "Green tea powder", "10", "gr", "—"],
+          [2, "Boiling water", "200", "ml", "—"],
+          [3, "Fresh mint leaves", "10", "gr", "—"],
+          [4, "Sugar", "30", "gr", "About 2 tablespoons"],
+          [5, "Mint syrup", "5", "ml", "Optional extra flavour"],
         ],
 
         "nutrition": [
-          ["Energi (Kalori)", "76 kcal", "3%"],
-          ["Gula", "15 g", "10%"],
+          ["Energy", "76 kcal", "3.8%"],
+          ["Sugar", "15 g", "30%"],
+          ["Total Carbohydrates", "18.7 g", "6%"],
+          ["Protein", "1.4 g", "2%"],
+          ["Total Fat", "0.1 g", "0%"],
+          ["Sodium", "4.05 mg", "<1%"],
+          ["Potassium", "321 mg", "7%"],
+          ["Iron", "1.45 mg", "3%"],
+          ["Calcium", "28.5 g", "3%"],
         ]
       }
     };
@@ -160,6 +176,7 @@ class FoodDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 food["desc"],
+                textAlign: TextAlign.justify,
                 style: const TextStyle(fontSize: 15, height: 1.6),
               ),
             ),
@@ -188,6 +205,7 @@ class FoodDetailScreen extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       child: Text(
                         food["gastronomy"],
+                        textAlign: TextAlign.justify,
                         style: const TextStyle(height: 1.6, fontSize: 14),
                       ),
                     )
@@ -254,17 +272,17 @@ class FoodDetailScreen extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("BAHAN",
+                        child: Text("INGREDIENTS",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("QTY",
+                        child: Text(" QTY",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("SATUAN",
+                        child: Text("UNIT",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       Padding(
@@ -353,17 +371,17 @@ class FoodDetailScreen extends StatelessWidget {
                     const TableRow(children: [
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("Komponen Gizi",
+                        child: Text("Nutritional Components",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("Kandungan",
+                        child: Text("Total Amount",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       Padding(
                         padding: EdgeInsets.all(10),
-                        child: Text("% AKG",
+                        child: Text("% DV",
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                     ]),

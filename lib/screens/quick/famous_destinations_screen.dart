@@ -44,7 +44,15 @@ class _FamousDestinationsScreenState extends State<FamousDestinationsScreen> {
       'bestTime': 'Spring — Autumn',
       'category': 'city',
     },
-
+    {
+      'title': 'Chefchaouen',
+      'description': 
+          'The "Blue Pearl" of Morocco, is a stunning, relaxed town nestled in the Rif Mountains.',
+          'image': 'assets/images/chefchaouen.jpg',
+          'bestTime': 'Spring — Autumn',
+          'category': 'city',
+    },
+    
     // ===== RELIGIOUS =====
     {
       'title': 'Hassan II Mosque',

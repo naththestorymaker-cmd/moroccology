@@ -105,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(width: 10),
 
                     const Text(
-                      "Morocology",
+                      "Moroccology",
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w600,

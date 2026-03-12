@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:morocology/screens/home_screen.dart';
 import 'package:morocology/screens/navigation/about_screen.dart';
+import 'package:morocology/screens/navigation/explore/explore_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -14,6 +15,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> _pages = const [
     HomeScreen(),
+    ExploreScreen(),
     AboutScreen(),
   ];
 
@@ -42,6 +44,10 @@ class _MainNavigationState extends State<MainNavigation> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
             label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.explore),
+            label: "Explore",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.info_outline),

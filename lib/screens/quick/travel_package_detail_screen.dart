@@ -168,6 +168,7 @@ class _TravelPackageDetailScreenState
 
           const Text(
             "In Marrakech 2 days walking tour exploring half of Marrakech iconic destination. until we head to Dades valley - Todgha Gorges – Merzouga for 3 days, the 5th day, The 6th day back to Marrakech, experiencing hot ballon air ride on top of Marrakech city, then making one of the top list to do in Marrakech, making your own babouch as a souvenir you made. Overnight in Riad for the last time. Finally, departure to your own Country.",
+            textAlign: TextAlign.justify,
             style: TextStyle(color: Colors.grey),
           ),
 
@@ -253,6 +254,7 @@ class _TravelPackageDetailScreenState
                   const EdgeInsets.only(top: 12),
               child: Text(
                 item["description"],
+                textAlign: TextAlign.justify,
                 style: const TextStyle(
                     height: 1.6),
               ),

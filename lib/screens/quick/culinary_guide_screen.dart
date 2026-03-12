@@ -11,7 +11,7 @@ class MoroccanCuisineScreen extends StatelessWidget {
         'key': 'maakouda',
         'title': 'Maakouda',
         'description':
-            'Crispy Moroccan potato fritters seasoned with cumin, paprika, and fresh herbs.',
+            'Crispy potato fritters seasoned with cumin, paprika, and fresh herbs. (Tap to see more)',
         'image': 'assets/images/maakouda.jpg',
         'time': '3 hrs',
         'servings': '4 servings',
@@ -36,7 +36,7 @@ class MoroccanCuisineScreen extends StatelessWidget {
         'key': 'lambTagine',
         'title': 'Lamb Tagine With Prunes',
         'description':
-            'Slow-cooked lamb with prunes, almonds, and warm Moroccan spices.',
+            'Slow-cooked lamb with prunes, almonds, and warm Moroccan spices. (Tap to see more)',
         'image': 'assets/images/lamb.jpg',
         'time': '5 hrs',
         'servings': '2 servings',
@@ -61,7 +61,7 @@ class MoroccanCuisineScreen extends StatelessWidget {
         'key': 'mintTea',
         'title': 'Maghrebi Mint Tea',
         'description':
-            'Traditional Moroccan green tea brewed with fresh mint and sugar.',
+            'Traditional Moroccan green tea brewed with fresh mint and sugar. (Tap to see more)',
         'image': 'assets/images/maghrebi.jpg',
         'time': '15 min',
         'servings': '3 servings',

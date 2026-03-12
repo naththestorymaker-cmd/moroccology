@@ -11,7 +11,6 @@ class NatureExplorerScreen extends StatefulWidget {
 }
 
 class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
-
   int selectedTab = 0;
 
   late VideoPlayerController _videoController;
@@ -20,11 +19,8 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
   void initState() {
     super.initState();
 
-    _videoController = VideoPlayerController.asset(
-      "assets/videos/morocco.mp4",
-    )
+    _videoController = VideoPlayerController.asset("assets/videos/morocco.mp4")
       ..initialize().then((_) {
-
         _videoController.setLooping(true);
         _videoController.setVolume(0);
         _videoController.play();
@@ -41,23 +37,17 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: const Color(0xFFF6F3EF),
 
       body: SafeArea(
         child: Column(
           children: [
-
             _buildHeader(),
 
             _buildTabBar(),
 
-            Expanded(
-              child: selectedTab == 0
-                  ? _buildGeography()
-                  : _buildMap(),
-            ),
+            Expanded(child: selectedTab == 0 ? _buildGeography() : _buildMap()),
           ],
         ),
       ),
@@ -70,7 +60,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
       child: Row(
         children: [
-
           IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () => Navigator.pop(context),
@@ -80,10 +69,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
             child: Text(
               "Nature Explorer",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
           ),
 
@@ -95,7 +81,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
   // ============= TAB GEOGRAPHY / MAP ============= //
   Widget _buildTabBar() {
-
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 20),
 
@@ -108,25 +93,16 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
           borderRadius: BorderRadius.circular(30),
         ),
 
-        child: Row(
-          children: [
-
-            _tabItem("Geography", 0),
-            _tabItem("Map", 1),
-
-          ],
-        ),
+        child: Row(children: [_tabItem("Geography", 0), _tabItem("Map", 1)]),
       ),
     );
   }
 
   Widget _tabItem(String title, int index) {
-
     final isSelected = selectedTab == index;
 
     return Expanded(
       child: GestureDetector(
-
         onTap: () {
           setState(() {
             selectedTab = index;
@@ -137,9 +113,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
           duration: const Duration(milliseconds: 250),
 
           decoration: BoxDecoration(
-            color: isSelected
-                ? const Color(0xFFB08968)
-                : Colors.transparent,
+            color: isSelected ? const Color(0xFFB08968) : Colors.transparent,
             borderRadius: BorderRadius.circular(25),
           ),
 
@@ -159,14 +133,12 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
   }
 
   Widget _buildGeography() {
-
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 16),
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           const SizedBox(height: 10),
 
           _buildHeroVideo(),
@@ -206,10 +178,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
           const Text(
             "Major Landforms",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 16),
@@ -244,6 +213,10 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
           const SizedBox(height: 24),
 
+          _buildClimateInfographics(),
+
+          const SizedBox(height: 24),
+
           _buildClimateZones(),
 
           const SizedBox(height: 24),
@@ -258,7 +231,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
   // ==================== HERO VIDEO ===================== //
   Widget _buildHeroVideo() {
-
     if (!_videoController.value.isInitialized) {
       return Container(
         height: 180,
@@ -277,7 +249,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
         child: Stack(
           children: [
-
             Positioned.fill(
               child: FittedBox(
                 fit: BoxFit.cover,
@@ -289,15 +260,12 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
               ),
             ),
 
-            Container(
-              color: Colors.black.withOpacity(0.35),
-            ),
+            Container(color: Colors.black.withOpacity(0.35)),
 
             const Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-
                   Icon(Icons.public, color: Colors.white, size: 40),
 
                   SizedBox(height: 10),
@@ -317,10 +285,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
                   Text(
                     "From mountains to deserts, Morocco spans diverse landscapes.",
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                 ],
               ),
@@ -355,7 +320,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
         child: Column(
           children: [
-
             Text(
               value,
               style: const TextStyle(
@@ -380,7 +344,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
     required String title,
     required String content,
   }) {
-
     return Container(
       margin: const EdgeInsets.only(bottom: 18),
       padding: const EdgeInsets.all(20),
@@ -393,10 +356,8 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Row(
             children: [
-
               Icon(icon, color: iconColor),
 
               const SizedBox(width: 10),
@@ -413,10 +374,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
           const SizedBox(height: 10),
 
-          Text(
-            content,
-            style: const TextStyle(height: 1.6),
-          ),
+          Text(content, style: const TextStyle(height: 1.6)),
         ],
       ),
     );
@@ -427,7 +385,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
     required String title,
     required String description,
   }) {
-
     return Container(
       margin: const EdgeInsets.only(bottom: 18),
       height: 180,
@@ -435,10 +392,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
 
-        image: DecorationImage(
-          image: AssetImage(image),
-          fit: BoxFit.cover,
-        ),
+        image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
       ),
 
       child: Container(
@@ -448,10 +402,7 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
           borderRadius: BorderRadius.circular(22),
 
           gradient: LinearGradient(
-            colors: [
-              Colors.transparent,
-              Colors.black.withOpacity(0.7),
-            ],
+            colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
 
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -462,7 +413,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             Text(
               title,
               style: const TextStyle(
@@ -474,16 +424,89 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
             Text(
               description,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 13,
-              ),
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
             ),
           ],
         ),
       ),
     );
   }
+
+  // ======================= CLIMATE INFOGRAPHICS ================ //
+Widget _buildClimateInfographics() {
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text(
+        "Climate Overview",
+        style: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+
+      const SizedBox(height: 16),
+
+      Row(
+        children: [
+          Expanded(
+            child: _galleryItem("assets/images/cuaca_bulanan.jpg"),
+          ),
+
+          const SizedBox(width: 12),
+
+          Expanded(
+            child: _galleryItem("assets/images/cuaca_terbaik.jpg"),
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+Widget _galleryItem(String image) {
+  return GestureDetector(
+    onTap: () {
+      _openFullImage(image);
+    },
+    child: Container(
+      height: 120,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        image: DecorationImage(
+          image: AssetImage(image),
+          fit: BoxFit.cover,
+        ),
+      ),
+    ),
+  );
+}
+
+void _openFullImage(String image) {
+  showDialog(
+    context: context,
+    barrierColor: Colors.black87,
+    builder: (context) {
+      return GestureDetector(
+        onTap: () {
+          Navigator.pop(context);
+        },
+        child: Center(
+          child: InteractiveViewer(
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset(image),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
 
   // ========================= CLIMATE ZONES ==================== //
   Widget _buildClimateZones() {
@@ -498,13 +521,9 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Text(
             "Climate Zones",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
 
           SizedBox(height: 18),
@@ -519,16 +538,12 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
   }
 
   Widget _buildKeyFacts() {
-
     return Container(
       padding: const EdgeInsets.all(20),
 
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFFEADFD4),
-            Color(0xFFD6DBE0),
-          ],
+          colors: [Color(0xFFEADFD4), Color(0xFFD6DBE0)],
         ),
 
         borderRadius: BorderRadius.circular(22),
@@ -537,13 +552,9 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           const Text(
             "Key Geographic Facts",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 20),
@@ -560,17 +571,19 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
           const SizedBox(height: 16),
 
-          _factItem(Icons.water_drop, "Major Rivers", "5 (Moulouya, Sebou, etc.)"),
+          _factItem(
+            Icons.water_drop,
+            "Major Rivers",
+            "5 (Moulouya, Sebou, etc.)",
+          ),
         ],
       ),
     );
   }
 
   Widget _factItem(IconData icon, String title, String value) {
-
     return Row(
       children: [
-
         Container(
           padding: const EdgeInsets.all(10),
 
@@ -587,21 +600,14 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 13,
-                color: Colors.black54,
-              ),
+              style: const TextStyle(fontSize: 13, color: Colors.black54),
             ),
 
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -611,7 +617,6 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
 
   //=================== MAP =====================//
   Widget _buildMap() {
-
     return FlutterMap(
       options: const MapOptions(
         initialCenter: LatLng(31.7917, -7.0926),
@@ -619,19 +624,16 @@ class _NatureExplorerScreenState extends State<NatureExplorerScreen> {
       ),
 
       children: [
-
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
           userAgentPackageName: 'morocology.app',
         ),
-
       ],
     );
   }
 }
 
 class _ProgressRow extends StatelessWidget {
-
   final String title;
   final double value;
   final Color color;
@@ -640,19 +642,14 @@ class _ProgressRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
 
       child: Column(
         children: [
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(title),
-              Text("${(value * 100).toInt()}%"),
-            ],
+            children: [Text(title), Text("${(value * 100).toInt()}%")],
           ),
 
           const SizedBox(height: 8),
