@@ -12,7 +12,7 @@ class EbookReaderScreen extends StatelessWidget {
       ),
 
       body: SfPdfViewer.asset(
-        "assets/e-book/ebook maroko.pdf",
+        "assets/e-book/ebook maroko (3).pdf",
       ),
     );
   }

@@ -223,12 +223,15 @@ class _FamousDestinationsScreenState extends State<FamousDestinationsScreen> {
     final isSaved = savedProvider.isSaved(item.id);
 
     return Container(
-      height: 210,
+      height: 240,
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.12),
+            blurRadius: 12,
+            offset: Offset(0, 4)),
         ],
       ),
       child: ClipRRect(
@@ -308,7 +311,7 @@ class _FamousDestinationsScreenState extends State<FamousDestinationsScreen> {
                     dest['title']!,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 22,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

@@ -73,7 +73,18 @@ class DiscoverMorocco extends StatelessWidget {
     ArticleType type,
   ) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 20), // spacing antar card
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF4EFEA),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.brown.withOpacity(0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 4)
+          ),
+        ],
+      ),
       child: GestureDetector(
         onTap: () {
           Navigator.push(
@@ -103,7 +114,7 @@ class DiscoverMorocco extends StatelessWidget {
                     const BorderRadius.vertical(top: Radius.circular(20)),
                 child: Image.asset(
                   image,
-                  height: 160,
+                  height: 200,
                   width: double.infinity,
                   fit: BoxFit.cover,
                 ),
@@ -128,7 +139,7 @@ class DiscoverMorocco extends StatelessWidget {
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        color: Color(0xFFB08968),
+                        color: Color(0xFF9E9E9E),
                       ),
                     ),
 
@@ -139,9 +150,9 @@ class DiscoverMorocco extends StatelessWidget {
                       style: TextStyle(
                         color: Color(0xFFB08968),
                         fontWeight: FontWeight.w600,
+                        fontSize: 13,
                       ),
                     ),
-
                   ],
                 ),
               ),

@@ -30,7 +30,7 @@ class DestinationCard extends StatelessWidget {
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
             colors: [
-              Colors.black.withOpacity(0.55),
+              Colors.black.withOpacity(0.75),
               Colors.transparent,
             ],
           ),

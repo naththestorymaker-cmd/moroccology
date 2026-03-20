@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:morocology/screens/navigation/explore/ebook_flip_screen.dart';
-
-/// IMPORT HALAMAN ARTIKEL
+import 'package:morocology/core/widgets/quick_access_item.dart';
 import 'package:morocology/screens/quick/culinary_guide_screen.dart';
+import 'package:morocology/screens/quick/cultural_event_screen.dart';
 import 'package:morocology/screens/quick/famous_destinations_screen.dart';
 import 'package:morocology/screens/quick/famous_people_screen.dart';
-import 'package:morocology/screens/quick/cultural_event_screen.dart';
+import 'package:morocology/screens/quick/nature_explorer_screen.dart';
+import 'package:morocology/screens/quick/travel_package_detail_screen.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -63,9 +64,11 @@ class ExploreScreen extends StatelessWidget {
 
                       gradient: LinearGradient(
                         colors: [
-                          Colors.black.withOpacity(0.7),
+                          Colors.black.withOpacity(0.85),
+                          Colors.black.withOpacity(0.15),
                           Colors.transparent,
                         ],
+                        stops: [0.0, 0.5, 1.0],
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                       ),
@@ -106,176 +109,133 @@ class ExploreScreen extends StatelessWidget {
 
               const SizedBox(height: 28),
 
-              /// FEATURED ARTICLES
+              /// QUICK ACCESS TITLE
               const Text(
-                "Featured Articles",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                "What are you looking for?",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
 
-              const SizedBox(height: 14),
+              const SizedBox(height: 4),
+              const Text(
+                "Tap a category to start exploring",
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF9E9E9E),
+                ),
+              ),
 
-              /// GRID ARTICLES
+              const SizedBox(height: 16),
+
+              /// QUICK ACCESS GRID
               GridView.count(
-                crossAxisCount: 2,
+                childAspectRatio: 0.9,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
 
-                crossAxisSpacing: 14,
+                crossAxisCount: 2,
                 mainAxisSpacing: 14,
-
-                childAspectRatio: 0.60,
+                crossAxisSpacing: 14,
 
                 children: [
-                  _card(
-                    context,
-                    "The Blue City",
-                    "Chefchaouen's Enchanting Streets",
-                    "assets/images/chefchaouen.jpg",
-                    const FamousDestinationsScreen(),
+                  QuickAccessItem(
+                    icon: Icons.location_city,
+                    title: "Famous Destinations",
+                    subtitle: "Cities, medinas & more",
+                    iconColor: Color(0xFF1A6FB5),
+                    backgroundColor: Color(0xFFD6E9F8),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const FamousDestinationsScreen(),
+                        ),
+                      );
+                    },
                   ),
 
-                  _card(
-                    context,
-                    "The Sahara Desert",
-                    "Golden dunes of Morocco",
-                    "assets/images/sahara.jpg",
-                    const FamousDestinationsScreen(),
+                  QuickAccessItem(
+                    icon: Icons.work,
+                    title: "Travel Packages",
+                    subtitle: "Curated trips & deals",
+                    iconColor: Color(0xFF1A7A5E),
+                    backgroundColor: Color(0xFFD0EFE5),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const TravelPackageDetailScreen(),
+                        ),
+                      );
+                    },
                   ),
 
-                  _card(
-                    context,
-                    "Imilchil Marriage Festival",
-                    "A Unique Cultural Celebration",
-                    "assets/images/imilchil.jpg",
-                    const CulturalEventScreen(),
+                  QuickAccessItem(
+                    icon: Icons.restaurant,
+                    title: "Culinary Guide",
+                    subtitle: "Tagines, street food & more",
+                    iconColor: Color(0xFFC0392B),
+                    backgroundColor: Color(0xFFFAD7D3),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const MoroccanCuisineScreen(),
+                        ),
+                      );
+                    },
                   ),
 
-                  _card(
-                    context,
-                    "Traditional Mint Tea",
-                    "The Soul of Maghrebi Hospitality",
-                    "assets/images/maghrebi.jpg",
-                    const MoroccanCuisineScreen(),
+                  QuickAccessItem(
+                    icon: Icons.landscape,
+                    title: "Nature Explorer",
+                    subtitle: "Mountains, desert & coasts",
+                    iconColor: Color(0xFFB8860B),
+                    backgroundColor: Color(0xFFFDF0C0),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const NatureExplorerScreen(),
+                        ),
+                      );
+                    },
                   ),
 
-                  _card(
-                    context,
-                    "Chef Moha",
-                    "Modern Moroccan Cuisine",
-                    "assets/images/chef_moha.jpg",
-                    const FamousPeopleScreen(),
+                  QuickAccessItem(
+                    icon: Icons.people,
+                    title: "Inspiring Figures",
+                    subtitle: "Icons from Moroccan history",
+                    iconColor: Color(0xFF6A0DAD),
+                    backgroundColor: Color(0xFFEAD6F5),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const FamousPeopleScreen(),
+                        ),
+                      );
+                    },
                   ),
 
-                  _card(
-                    context,
-                    "Taste of Morocco: Maakouda",
-                    "Famous Moroccan Street Food",
-                    "assets/images/maakouda.jpg",
-                    const MoroccanCuisineScreen(),
+                  QuickAccessItem(
+                    icon: Icons.event,
+                    title: "Cultural Event",
+                    subtitle: "Festivals, music & traditions",
+                    iconColor: Color(0xFFD2691E),
+                    backgroundColor: Color(0xFFFDE8D0),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const CulturalEventScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
-
-              const SizedBox(height: 40),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  /// CARD
-  Widget _card(
-    BuildContext context,
-    String title,
-    String subtitle,
-    String image,
-    Widget page,
-  ) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => page));
-      },
-
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            /// IMAGE
-            ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(20),
-              ),
-
-              child: Image.asset(
-                image,
-                height: 115,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-
-            /// TEXT AREA
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-
-                  children: [
-                    /// TITLE
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-                    const SizedBox(height: 4),
-
-                    /// SUBTITLE
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-
-                      style: const TextStyle(fontSize: 13, color: Colors.grey),
-                    ),
-
-                    const Spacer(),
-
-                    /// BUTTON
-                    const Text(
-                      "Learn More →",
-                      style: TextStyle(
-                        color: Color(0xFF8C5E3C),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
         ),
       ),
     );

@@ -1,17 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-
-import 'package:morocology/screens/quick/nature_explorer_screen.dart';
-import 'package:morocology/screens/quick/famous_destinations_screen.dart';
-import 'package:morocology/screens/quick/famous_people_screen.dart';
-import 'package:morocology/screens/quick/cultural_event_screen.dart';
-import 'package:morocology/screens/quick/culinary_guide_screen.dart';
-import 'package:morocology/screens/quick/travel_package_detail_screen.dart';
-
-import '../../models/destination_model.dart';
-import '../../core/widgets/destination_card.dart';
-import '../../core/widgets/quick_access_item.dart';
-import '../../core/widgets/discover_morocco.dart';
+import 'package:morocology/models/destination_model.dart';
+import 'package:morocology/core/widgets/destination_card.dart';
+import 'package:morocology/core/widgets/discover_morocco.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,14 +12,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   final PageController _controller = PageController();
   int currentIndex = 0;
   late Timer _timer;
 
   /// HEADER SLIDER CONTENT
   final List<Destination> highlights = [
-
     Destination(
       title: "Journey Through the Sahara",
       subtitle: "Camel caravans across the golden dunes.",
@@ -58,9 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
 
-    /// AUTO SLIDER
     _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
-
       if (currentIndex < highlights.length - 1) {
         currentIndex++;
       } else {
@@ -79,7 +66,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8F5F2),
 
@@ -90,17 +76,12 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               /// HEADER
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-
-                    Image.asset(
-                      "assets/images/morocco_flag.png",
-                      height: 28,
-                    ),
+                    Image.asset("assets/images/morocco_flag.png", height: 28),
 
                     const SizedBox(width: 10),
 
@@ -114,6 +95,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
 
                     const Spacer(),
+                    Icon(
+                      Icons.search,
+                      color: Color(0xFFB09868),
+                      size: 26,
+                    ),
                   ],
                 ),
               ),
@@ -122,11 +108,8 @@ class _HomeScreenState extends State<HomeScreen> {
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  "Discover Morocco",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  "The Soul of Morocco",
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -0.5),
                 ),
               ),
 
@@ -134,7 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
               /// HEADER SLIDER
               SizedBox(
-                height: 220,
+                height: 245,
                 child: PageView.builder(
                   controller: _controller,
                   itemCount: highlights.length,
@@ -146,9 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
 
                   itemBuilder: (context, index) {
-                    return DestinationCard(
-                      destination: highlights[index],
-                    );
+                    return DestinationCard(destination: highlights[index]);
                   },
                 ),
               ),
@@ -159,7 +140,6 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(highlights.length, (index) {
-
                   return AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
                     margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -172,155 +152,95 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   );
-
                 }),
               ),
 
+              /// ================================
+              ///  NEW QUOTE SECTION
+              /// ================================
               const SizedBox(height: 28),
 
-              /// QUICK ACCESS TITLE
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  "Quick Access",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  padding: const EdgeInsets.all(18),
+
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFFF6E7D8), Color(0XFFEAD8C0)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.brown.withOpacity(0.08),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
-                ),
-              ),
 
-              const SizedBox(height: 16),
-
-              /// QUICK ACCESS GRID
-              Center(
-                child: SizedBox(
-                  width: 340,
-                  child: GridView.count(
-
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 18,
-                    crossAxisSpacing: 18,
-
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
-                      QuickAccessItem(
-                        icon: Icons.location_city,
-                        title: "Famous Destinations",
-                        iconColor: const Color(0xFFB08968),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const FamousDestinationsScreen(),
-                            ),
-                          );
-                        },
+                      /// GOLD ACCENT LINE
+                      Container(
+                        width: 4,
+                        height: 80,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFB08968),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                       ),
 
-                      QuickAccessItem(
-                        icon: Icons.work,
-                        title: "Travel Packages",
-                        iconColor: Colors.brown,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const TravelPackageDetailScreen(),
-                            ),
-                          );
-                        },
-                      ),
+                      const SizedBox(width: 14),
 
-                      QuickAccessItem(
-                        icon: Icons.restaurant,
-                        title: "Culinary Guide",
-                        iconColor: Colors.teal,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const MoroccanCuisineScreen(),
+                      /// TEXT AREA
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.format_quote,
+                              color: Color(0xFFB08968),
+                              size: 20,
                             ),
-                          );
-                        },
-                      ),
 
-                      QuickAccessItem(
-                        icon: Icons.landscape,
-                        title: "Nature Explorer",
-                        iconColor: Colors.green,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const NatureExplorerScreen(),
-                            ),
-                          );
-                        },
-                      ),
+                            const SizedBox(height: 10),
 
-                      QuickAccessItem(
-                        icon: Icons.people,
-                        title: "Famous People",
-                        iconColor: Colors.orange,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const FamousPeopleScreen(),
+                            const Text(
+                              "Morocco has always been a land of coexistence and dialogue, where cultures meet and civilizations flourish.",
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.5,
+                                fontStyle: FontStyle.italic,
+                              ),
                             ),
-                          );
-                        },
-                      ),
 
-                      QuickAccessItem(
-                        icon: Icons.event,
-                        title: "Cultural Event",
-                        iconColor: Colors.amber,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const CulturalEventScreen(),
+                            const SizedBox(height: 20),
+
+                            const Text(
+                              "— King Mohammed VI",
+                              style: TextStyle(
+                                color: Color(0xFFB08968),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          );
-                        },
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
+              const SizedBox(height: 24),
 
-              const SizedBox(height: 30),
-
-              /// DISCOVER MOROCCO SECTION
               const DiscoverMorocco(),
-
-              const SizedBox(height: 45),
-
             ],
           ),
-        ),
+          ),
       ),
-    );
+          );
   }
-
-  @override
-  void dispose() {
-
-    _timer.cancel();
-    _controller.dispose();
-
-    super.dispose();
   }
-}
