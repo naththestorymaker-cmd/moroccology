@@ -155,7 +155,7 @@ class ExploreScreen extends StatelessWidget {
 
                   QuickAccessItem(
                     icon: Icons.work,
-                    title: "Travel Packages",
+                    title: "Travel Package",
                     subtitle: "Curated trips & deals",
                     iconColor: Color(0xFF1A7A5E),
                     backgroundColor: Color(0xFFD0EFE5),
@@ -234,6 +234,8 @@ class ExploreScreen extends StatelessWidget {
                   ),
                 ],
               ),
+
+              const SizedBox(height: 24),
             ],
           ),
         ),

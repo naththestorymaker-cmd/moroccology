@@ -93,13 +93,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: Color(0xFFB08968),
                       ),
                     ),
-
-                    const Spacer(),
-                    Icon(
-                      Icons.search,
-                      color: Color(0xFFB09868),
-                      size: 26,
-                    ),
                   ],
                 ),
               ),
